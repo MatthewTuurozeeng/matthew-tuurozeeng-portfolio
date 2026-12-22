@@ -2,6 +2,24 @@ import type { Project } from '../services/api';
 
 const projectsData: Project[] = [
   {
+    id: 'proj-hungerbytes',
+    title: 'HungerBytes',
+    description:
+      'A web app that cuts the lunch queue at Ashesi\'s Hallmark Cafeteria: Meal Plan students order on their phone, get a 5-digit PIN, wait in a virtual queue, and get a "come now" push alert when it is their turn to pay at the counter. Counter, kitchen and admin each have their own live screens for charging orders, printing coupons, managing stock and tuning queue rules. All live state runs through one Cloudflare Durable Object, so two students can never take the last portion and no order is charged twice, with every screen updated over WebSockets. Built as a team for CS 314 Human-Computer Interaction, covered by about 430 automated tests, and cut the median counter time from about 45 s to 10 s in mock sessions.',
+    technologies: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Hono', 'Cloudflare Workers', 'Durable Objects', 'Cloudflare D1', 'Drizzle ORM', 'Zod', 'WebSockets', 'Web Push', 'Playwright', 'PWA'],
+    category: 'web',
+    status: 'completed',
+    image: '/assets/images/projectImages/HungerBytes.png',
+    images: ['/assets/images/projectImages/HungerBytes.png'],
+    screenshots: [],
+    githubUrl: 'https://github.com/MatthewTuurozeeng/hungerbytes',
+    liveUrl: 'https://hungerbytes.mealplan.workers.dev',
+    featured: true,
+    published: true,
+    order: 1,
+  },
+
+  {
     id: 'proj-calendar',
     title: 'Personal Calendar & Planner',
     description:
@@ -16,7 +34,7 @@ const projectsData: Project[] = [
     liveUrl: 'https://calendar-two-gold.vercel.app',
     featured: true,
     published: true,
-    order: 1,
+    order: 2,
   },
 
   {
@@ -34,7 +52,7 @@ const projectsData: Project[] = [
     liveUrl: 'https://opportunity-hub-puce.vercel.app',
     featured: true,
     published: true,
-    order: 2,
+    order: 3,
   },
 
   {
@@ -52,7 +70,7 @@ const projectsData: Project[] = [
     liveUrl: 'https://local-market-inventory-and-sales-mg.vercel.app/',
     featured: true,
     published: true,
-    order: 3,
+    order: 4,
   },
 
   {
@@ -70,7 +88,7 @@ const projectsData: Project[] = [
     liveUrl: 'https://matthew-tuurozeeng.vercel.app',
     featured: false,
     published: true,
-    order: 4,
+    order: 5,
   },
   {
     id: 'proj-school',
@@ -87,7 +105,7 @@ const projectsData: Project[] = [
     liveUrl: 'https://machris-website.vercel.app',
     featured: false,
     published: true,
-    order: 5,
+    order: 6,
   },
   {
     id: 'proj-fyby',
@@ -104,7 +122,7 @@ const projectsData: Project[] = [
     liveUrl: '',
     featured: false,
     published: true,
-    order: 6,
+    order: 7,
   },
 
   {
@@ -122,7 +140,7 @@ const projectsData: Project[] = [
     liveUrl: '',
     featured: false,
     published: true,
-    order: 7,
+    order: 8,
   },
 
   {
@@ -140,7 +158,7 @@ const projectsData: Project[] = [
     liveUrl: 'https://tuurozeengmatthew.wixsite.com/agape-site',
     featured: false,
     published: true,
-    order: 8,
+    order: 9,
   },
 ];
 
