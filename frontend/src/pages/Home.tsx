@@ -10,9 +10,7 @@ import ProjectCard from '../components/ProjectCard';
 import CountUp from '../components/CountUp';
 import Marquee from '../components/Marquee';
 import { techStack, organizations } from '../data/Highlights';
-import fullstackImg from "/assets/images/homeImages/full-stack.jpg";
-import learningImg from "/assets/images/homeImages/learning.jpg";
-import innovationImg from "/assets/images/homeImages/innovate.jpg";
+import { CodeVisual, CertificatesVisual, ImpactVisual } from '../components/StrengthVisuals';
 
 const Home: React.FC = () => {
   const navigate = useNavigate();
@@ -32,28 +30,28 @@ const Home: React.FC = () => {
     {
       title: 'Full-Stack Development',
       text: 'React, TypeScript and Supabase apps I use every day, from a personal calendar to an application tracker.',
-      image: fullstackImg,
+      visual: <CodeVisual />,
       to: '/projects',
       linkLabel: 'See my projects',
     },
     {
       title: 'Continuous Learning',
       text: "Dean's List Computer Science student with certifications in React, databases, and machine learning.",
-      image: learningImg,
+      visual: <CertificatesVisual />,
       to: '/about#certifications',
       linkLabel: 'View certifications',
     },
     {
       title: 'Innovation for Impact',
       text: 'From a RAG chatbot at CalBank to teaching 50+ children digital skills through Computing4All.',
-      image: innovationImg,
+      visual: <ImpactVisual />,
       to: '/impact',
       linkLabel: 'Explore my impact',
     },
   ];
 
   const openTo = [
-    { title: 'Internships', focus: 'Full-Stack, Product Engineering', timing: 'Available now' },
+    { title: 'Internships or Part-Time Roles', focus: 'Full-Stack, Product Engineering', timing: 'Available now' },
     { title: 'Research & Impact Collaborations', focus: 'Civic tech, education, youth leadership', timing: 'Ongoing' },
     { title: 'Full-Time Roles', focus: 'Software Engineer / Product Builder', timing: 'From May 2027' },
   ];
@@ -152,7 +150,7 @@ const Home: React.FC = () => {
           {strengths.map((item) => (
             <Col key={item.title} md={4} className="reveal">
               <Link to={item.to} className="feature-card">
-                <img src={item.image} alt="" className="feature-image" />
+                {item.visual}
                 <h4 className="feature-title">{item.title}</h4>
                 <p className="feature-text">{item.text}</p>
                 <span className="feature-link">
