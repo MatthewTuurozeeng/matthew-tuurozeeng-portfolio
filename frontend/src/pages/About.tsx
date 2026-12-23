@@ -34,7 +34,7 @@ const About: React.FC = () => {
     { icon: <BsGeoAlt />, text: 'Ghana' },
     { icon: <BsMortarboard />, text: "BSc Computer Science, Ashesi '27" },
     { icon: <BsAward />, text: 'Mastercard Foundation Scholar' },
-    { icon: <BsBriefcase />, text: 'Open to internships' },
+    { icon: <BsBriefcase />, text: 'Open to internships or part-time roles' },
   ];
 
   const sections = [
@@ -56,14 +56,18 @@ const About: React.FC = () => {
       ],
       coursework: [
         'Data Structures',
+        'Object Oriented Programming',
+        'Intermediate Computer Programming',
         'Algorithm Design & Analysis',
         'Artificial Intelligence',
-        'Machine Learning',
+        'Machine/Deep Learning',
         'Software Engineering',
-        'Web Development',
+        'Web Technologies',
         'Databases',
-        'Operating Systems (In Progress)',
-        'Information & Systems Security (In Progress)',
+        'Operating Systems',
+        'Information & Systems Security',
+        'Human Computer Interaction',
+        'Computer Organization & Architecture'
       ],
     },
     {
