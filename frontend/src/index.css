@@ -1471,3 +1471,204 @@ body {
     display: none;
   }
 }
+
+/* "What I Bring" card visuals (built from site data, see StrengthVisuals.tsx) */
+.sv-panel {
+  position: relative;
+  height: 200px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* Code editor */
+.sv-code {
+  background: #2a1f1f;
+  display: flex;
+  flex-direction: column;
+}
+
+.sv-code-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.55rem 0.75rem;
+  background: #1f1616;
+}
+
+.sv-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #6b4a4a;
+}
+
+.sv-dot:first-child { background: #e0736b; }
+.sv-dot:nth-child(2) { background: #e8b86b; }
+.sv-dot:nth-child(3) { background: #8fbf7f; }
+
+.sv-code-tab {
+  margin-left: 0.6rem;
+  padding: 0.1rem 0.6rem;
+  border-radius: 6px 6px 0 0;
+  background: #2a1f1f;
+  color: #f5c9ae;
+  font: 600 0.72rem/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.sv-code-body {
+  flex: 1;
+  margin: 0;
+  padding: 0.9rem 1rem;
+  color: #eadede;
+  font: 0.8rem/1.65 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  white-space: pre;
+  overflow: hidden;
+}
+
+.tk-kw { color: #e0736b; }
+.tk-var { color: #f5c9ae; }
+.tk-key { color: #c9a4e8; }
+.tk-str { color: #a8d49a; }
+.tk-num { color: #e8b86b; font-weight: 700; }
+.tk-cm { color: #8c7a7a; font-style: italic; }
+
+.sv-caret {
+  display: inline-block;
+  width: 7px;
+  height: 1em;
+  margin-left: 3px;
+  vertical-align: text-bottom;
+  background: #f5c9ae;
+  animation: sv-blink 1.1s steps(1) infinite;
+}
+
+@keyframes sv-blink {
+  50% { opacity: 0; }
+}
+
+/* Certificate stack */
+.sv-certs {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(245, 201, 174, 0.55), transparent 60%),
+    #fbf3ee;
+}
+
+.sv-cert {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 72%;
+  padding: 0.8rem 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  background: #fff;
+  border: 1px solid rgba(153, 69, 69, 0.18);
+  border-top: 4px solid var(--primary);
+  border-radius: 10px;
+  box-shadow: 0 6px 16px rgba(153, 69, 69, 0.12);
+  transition: transform 0.35s ease;
+}
+
+.sv-cert-2 { transform: translate(-50%, -50%) translate(14px, -18px) rotate(5deg); border-top-color: var(--tertiary); }
+.sv-cert-1 { transform: translate(-50%, -50%) translate(7px, -9px) rotate(2.5deg); border-top-color: var(--secondary); }
+.sv-cert-0 { transform: translate(-50%, -50%) translate(-4px, 6px) rotate(-2deg); z-index: 2; }
+
+.feature-card:hover .sv-cert-2,
+.feature-card:focus-visible .sv-cert-2 { transform: translate(-50%, -50%) translate(26px, -26px) rotate(7deg); }
+.feature-card:hover .sv-cert-1,
+.feature-card:focus-visible .sv-cert-1 { transform: translate(-50%, -50%) translate(12px, -14px) rotate(3.5deg); }
+.feature-card:hover .sv-cert-0,
+.feature-card:focus-visible .sv-cert-0 { transform: translate(-50%, -50%) translate(-10px, 12px) rotate(-3.5deg); }
+
+.sv-cert-issuer {
+  color: var(--primary);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.sv-cert-title {
+  color: #333;
+  font-weight: 600;
+  font-size: 0.92rem;
+  line-height: 1.3;
+}
+
+.sv-cert-date {
+  color: #6b7280;
+  font-size: 0.75rem;
+}
+
+.sv-certs-count {
+  position: absolute;
+  right: 0.7rem;
+  bottom: 0.6rem;
+  color: var(--primary);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+/* Impact photos */
+.sv-impact {
+  background: #f3e6dc;
+}
+
+.sv-photo {
+  position: absolute;
+  width: 52%;
+  height: 82%;
+  object-fit: cover;
+  border: 5px solid #fff;
+  border-radius: 6px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+  transition: transform 0.35s ease;
+}
+
+.sv-photo-back {
+  left: 8%;
+  top: 6%;
+  transform: rotate(-6deg);
+}
+
+.sv-photo-front {
+  right: 8%;
+  top: 10%;
+  object-position: center 30%;
+  transform: rotate(4deg);
+  z-index: 1;
+}
+
+.feature-card:hover .sv-photo-back,
+.feature-card:focus-visible .sv-photo-back { transform: rotate(-9deg) translateX(-6px); }
+.feature-card:hover .sv-photo-front,
+.feature-card:focus-visible .sv-photo-front { transform: rotate(6deg) translateX(6px); }
+
+.sv-impact-stat {
+  position: absolute;
+  left: 50%;
+  bottom: 0.6rem;
+  z-index: 2;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 0.78rem;
+  white-space: nowrap;
+  box-shadow: 0 4px 10px rgba(153, 69, 69, 0.3);
+}
+
+.sv-impact-stat strong {
+  font-size: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sv-caret { animation: none; }
+  .sv-cert,
+  .sv-photo { transition: none; }
+}
